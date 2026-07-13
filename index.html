@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covenant Fellowship — A Covenant People</title>
+<meta name="description" content="Covenant Fellowship — weekly services, sermon vault, book library, and community.">
+
+<!-- Favicon: the 🔥 emoji, drawn as an inline SVG so no image file is needed -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+
+<!-- Open Graph / link-preview tags -->
+<meta property="og:title" content="Covenant Fellowship">
+<meta property="og:description" content="A covenant people, walking in fire and faith. Weekly services, sermon vault, and books.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C0906">
+
+<!-- Fonts: Cinzel for ceremonial display type, Work Sans for body, JetBrains Mono for data/admin -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style.css">
+
+<!-- Supabase JS client (used only for storage/db; falls back to local storage automatically if not configured) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-flame" id="preloaderFlame">🔥</div>
+    <div class="preloader-bar-track">
+      <div class="preloader-bar-fill" id="preloaderBarFill"></div>
+    </div>
+    <p class="preloader-label"><span id="preloaderPercent">0</span>%</p>
+  </div>
+</div>
+
+<!-- ============ EMBER PARTICLES (ambient) ============ -->
+<div class="ember-field" id="emberField" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-flame">🔥</span>
+      <span class="brand-name">Covenant Fellowship</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#sermons">Sermon Vault</a>
+      <a href="#books">Books</a>
+      <a href="#team">Team</a>
+      <a href="#connect">Connect</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+        <span id="themeIcon">🌓</span>
+      </button>
+      <button id="adminToggle" class="icon-btn" title="Admin" aria-label="Admin access">
+        <span>🔒</span>
+      </button>
+      <button id="navBurger" class="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="adminBadge" class="admin-badge hidden">
+  <span>🔥 Admin Mode</span>
+  <button id="openDashboardBtn">Dashboard</button>
+  <button id="adminLogoutBtn">Log out</button>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-flame-bg" aria-hidden="true">🔥</div>
+    <div class="hero-content reveal">
+      <p class="eyebrow">Covenant Fellowship</p>
+      <h1>A people set apart,<br> carried by <span class="gold-text">fire</span> and faith.</h1>
+      <p class="hero-sub">A growing family devoted to prayer, the Word, and one another — meeting weekly to worship, intercede, and walk out the covenant together.</p>
+      <div class="hero-cta">
+        <a href="#connect" class="btn btn-gold">Join us on WhatsApp</a>
+        <a href="#sermons" class="btn btn-outline">Enter the Sermon Vault</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Who we are</p>
+      <h2 class="reveal">Not just a gathering — a covenant.</h2>
+      <div class="about-grid">
+        <p class="reveal">Covenant Fellowship began as a handful of believers meeting to pray, and has grown into a family pursuing God together in spirit and in truth. We believe in the power of unwavering prayer, the authority of Scripture, and the warmth of true community — the kind that shows up for you outside of service hours too.</p>
+        <div class="about-pillars reveal">
+          <div class="pillar"><span>🔥</span><h3>Fervent Prayer</h3><p>We contend for our homes, city, and nations through consistent, Spirit-led intercession.</p></div>
+          <div class="pillar"><span>📖</span><h3>Sound Teaching</h3><p>Every message is anchored in Scripture — practical, honest, and rooted in the covenant.</p></div>
+          <div class="pillar"><span>🤝</span><h3>Real Community</h3><p>We do life together: meals, outreach, celebration, and the ordinary in-between days.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section alt" id="services">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Join us weekly</p>
+      <h2 class="reveal">Weekly Services</h2>
+      <p class="next-service-badge reveal" id="nextServiceBadge"></p>
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <span class="service-tag">Sunday</span>
+          <h3>Sunday Worship</h3>
+          <p class="service-time">4:00 PM — 6:00 PM</p>
+          <p>A time of praise, worship, and the ministry of the Word. Come as you are — bring a friend.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-tag">Thursday</span>
+          <h3>Thursday Prayer</h3>
+          <p class="service-time">4:00 PM — 6:00 PM</p>
+          <p>Midweek intercession — a sacred space to pray for our fellowship, our city, and one another.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERMON VAULT ============ -->
+  <section class="section" id="sermons">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Sermon Vault</p>
+          <h2 class="reveal">Messages worth returning to.</h2>
+        </div>
+        <button class="btn btn-gold admin-only hidden" id="uploadSermonBtn">+ Upload Sermon</button>
+      </div>
+
+      <div class="filter-bar reveal">
+        <input type="text" id="sermonSearch" placeholder="Search sermons by title, preacher, or tag…">
+      </div>
+
+      <div class="card-grid" id="sermonGrid"><!-- rendered by JS --></div>
+      <p class="empty-state hidden" id="sermonEmpty">No sermons uploaded yet. Check back soon 🔥</p>
+    </div>
+  </section>
+
+  <!-- ============ BOOK LIBRARY ============ -->
+  <section class="section alt" id="books">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Library</p>
+          <h2 class="reveal">Books for the journey.</h2>
+        </div>
+        <button class="btn btn-gold admin-only hidden" id="uploadBookBtn">+ Upload Book</button>
+      </div>
+      <div class="card-grid" id="bookGrid"><!-- rendered by JS --></div>
+      <p class="empty-state hidden" id="bookEmpty">No books available yet. Check back soon 📖</p>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section" id="team">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Serving together</p>
+      <h2 class="reveal">Our Team</h2>
+      <div class="team-grid" id="teamGrid"><!-- rendered by JS --></div>
+    </div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section class="section alt" id="connect">
+    <div class="section-inner center-text">
+      <p class="eyebrow reveal">Stay connected</p>
+      <h2 class="reveal">Let's walk this out together.</h2>
+      <p class="reveal">Join our WhatsApp group for updates, prayer requests, and fellowship — and follow us on Instagram for moments from our services.</p>
+      <div class="connect-links reveal">
+        <a href="https://chat.whatsapp.com/your-invite-code" target="_blank" rel="noopener" class="connect-card whatsapp">
+          <span>💬</span>
+          <div><strong>WhatsApp Group</strong><small>Join the conversation</small></div>
+        </a>
+        <a href="https://instagram.com/covenantfellowship" target="_blank" rel="noopener" class="connect-card instagram">
+          <span>📸</span>
+          <div><strong>Instagram</strong><small>@covenantfellowship</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-flame">🔥</span>
+      <span class="brand-name">Covenant Fellowship</span>
+      <p>A covenant people, walking in fire and faith.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#about">About</a>
+      <a href="#sermons">Sermon Vault</a>
+      <a href="#books">Books</a>
+      <a href="#team">Team</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <p>Sunday · 4:00PM – 6:00PM</p>
+      <p>Thursday Prayer · 4:00PM – 6:00PM</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://chat.whatsapp.com/your-invite-code" target="_blank" rel="noopener">WhatsApp Group</a>
+      <a href="https://instagram.com/covenantfellowship" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="footerYear"></span> Covenant Fellowship. Built with 🔥.</p>
+  </div>
+</footer>
+
+<!-- ============ ADMIN LOGIN MODAL ============ -->
+<div class="modal-overlay hidden" id="adminLoginModal">
+  <div class="modal">
+    <button class="modal-close" data-close="adminLoginModal">✕</button>
+    <h3>🔒 Admin Access</h3>
+    <p class="modal-sub" id="adminLoginSub">Enter the admin password to unlock upload &amp; delete controls.</p>
+    <form id="adminLoginForm">
+      <input type="email" id="adminEmailInput" placeholder="Admin email" autocomplete="off" class="hidden">
+      <input type="password" id="adminPasswordInput" placeholder="Password" required autocomplete="off">
+      <p class="form-error hidden" id="adminLoginError">Incorrect password. Try again.</p>
+      <button type="submit" class="btn btn-gold full">Unlock</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD MODAL ============ -->
+<div class="modal-overlay hidden" id="dashboardModal">
+  <div class="modal modal-wide dashboard-modal">
+    <button class="modal-close" data-close="dashboardModal">✕</button>
+    <h3>🔥 Admin Dashboard</h3>
+    <p class="modal-sub">Manage and review your site's content. Uploading new sermons or books still happens from their own "+ Upload" buttons out on the site — this dashboard is for overview and management.</p>
+
+    <div class="dashboard-tabs" id="dashboardTabs" role="tablist">
+      <button class="dashboard-tab active" data-tab="overview" role="tab">📊 Overview</button>
+      <button class="dashboard-tab" data-tab="sermons" role="tab">🎙️ Sermons</button>
+      <button class="dashboard-tab" data-tab="books" role="tab">📚 Books</button>
+      <button class="dashboard-tab" data-tab="settings" role="tab">⚙️ Settings</button>
+    </div>
+
+    <div class="dashboard-panel" data-panel="overview">
+      <div class="dashboard-stats" id="dashboardStats"><!-- rendered by JS --></div>
+      <div class="dashboard-chart" id="dashboardChart"><!-- rendered by JS --></div>
+    </div>
+
+    <div class="dashboard-panel hidden" data-panel="sermons">
+      <div class="dashboard-panel-head">
+        <h4>All Sermons</h4>
+        <span class="tag" id="sermonCountTag">0</span>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="sermonAdminTable">
+          <thead><tr><th>Title</th><th>Preacher</th><th>Date</th><th>Files</th><th></th></tr></thead>
+          <tbody><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+      <p class="empty-state hidden" id="sermonAdminEmpty">No sermons yet. Use "+ Upload Sermon" on the Sermons section.</p>
+    </div>
+
+    <div class="dashboard-panel hidden" data-panel="books">
+      <div class="dashboard-panel-head">
+        <h4>All Books</h4>
+        <span class="tag" id="bookCountTag">0</span>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="bookAdminTable">
+          <thead><tr><th>Title</th><th>Author</th><th></th></tr></thead>
+          <tbody><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+      <p class="empty-state hidden" id="bookAdminEmpty">No books yet. Use "+ Upload Book" on the Books section.</p>
+    </div>
+
+    <div class="dashboard-panel hidden" data-panel="settings">
+      <div class="dashboard-section" style="border-top:none; margin-top:0; padding-top:0;">
+        <h4>Change Admin Password</h4>
+        <p class="modal-sub" id="passwordModeNote"></p>
+        <form id="changePasswordForm" class="inline-form">
+          <input type="password" id="newPasswordInput" placeholder="New password" required minlength="4">
+          <button type="submit" class="btn btn-outline">Update</button>
+        </form>
+      </div>
+      <div class="dashboard-section">
+        <h4>Storage note</h4>
+        <p class="modal-sub" id="storageModeNote"></p>
+      </div>
+      <div class="dashboard-section">
+        <h4>Session</h4>
+        <button id="dashboardLogoutBtn" class="btn btn-outline full">Log out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ UPLOAD SERMON MODAL ============ -->
+<div class="modal-overlay hidden" id="uploadSermonModal">
+  <div class="modal">
+    <button class="modal-close" data-close="uploadSermonModal">✕</button>
+    <h3>Upload Sermon</h3>
+    <form id="uploadSermonForm">
+      <input type="text" id="sermonTitle" placeholder="Sermon title" required>
+      <input type="text" id="sermonPreacher" placeholder="Preacher's name" required>
+      <input type="text" id="sermonTags" placeholder="Tags (comma separated, e.g. faith, prayer)">
+      <label class="file-label">Sermon text (PDF)
+        <input type="file" id="sermonPdfFile" accept="application/pdf">
+      </label>
+      <label class="file-label">Sermon audio (MP3)
+        <input type="file" id="sermonAudioFile" accept="audio/mpeg,audio/mp3">
+      </label>
+      <p class="form-hint">At least one file (PDF or MP3) is required. Files over 50MB need a raised Supabase limit — see README.</p>
+      <p class="form-error hidden" id="uploadSermonError"></p>
+      <button type="submit" class="btn btn-gold full" id="uploadSermonSubmit">Upload Sermon</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ UPLOAD BOOK MODAL ============ -->
+<div class="modal-overlay hidden" id="uploadBookModal">
+  <div class="modal">
+    <button class="modal-close" data-close="uploadBookModal">✕</button>
+    <h3>Upload Book</h3>
+    <form id="uploadBookForm">
+      <input type="text" id="bookTitle" placeholder="Book title" required>
+      <input type="text" id="bookAuthor" placeholder="Author" required>
+      <label class="file-label">Book file (PDF)
+        <input type="file" id="bookPdfFile" accept="application/pdf" required>
+      </label>
+      <p class="form-error hidden" id="uploadBookError"></p>
+      <button type="submit" class="btn btn-gold full" id="uploadBookSubmit">Upload Book</button>
+    </form>
+  </div>
+</div>
+
+<button id="backToTop" class="back-to-top hidden" aria-label="Back to top">↑</button>
+
+<script src="./admin.js"></script>
+<script src="./main.js"></script>
+<script src="./preloader.js"></script>
+<script src="./supabase-client.js"></script>
+<script src="./theme.js"></script>
+</body>
+</html>
